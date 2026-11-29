@@ -94,3 +94,23 @@ historialLola.agregarAlInicio({
     costo: 50000
 });
 console.log(historialLola);
+
+// PRUEBA 1: recorrer la lista
+console.log("Historial veterinario de Lola:");
+
+historialLola.recorrer(function(atencion) {
+    console.log(atencion);
+});
+
+// PRUEBA 2: convertir la lista en un arreglo
+console.log("Historial convertido en arreglo:");
+
+console.log(historialLola.aArreglo());
+
+// Comprobar cuando está vacía
+console.log("¿La lista está vacía?");
+console.log(historialLola.estaVacia());
+
+console.log("Cantidad de atenciones:");
+console.log(historialLola.obtenerTamanio());
+

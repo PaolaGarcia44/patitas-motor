@@ -36,6 +36,40 @@ class ListaEnlazada {
 
         this.tamanio++;
     }
+
+
+   // Recorrer la lista
+recorrer(callback) {
+    let actual = this.cabeza;
+
+    while (actual !== null) {
+        callback(actual.dato);
+
+        actual = actual.siguiente;
+    }
+}
+
+ // Convertir la lista en un arreglo
+aArreglo() {
+    const arreglo = [];
+
+    this.recorrer(function(dato) {
+        arreglo.push(dato);
+    });
+
+    return arreglo;
+}
+
+// Saber si la lista está vacía
+estaVacia() {
+    return this.tamanio === 0;
+}
+
+// Obtener la cantidad de nodos
+obtenerTamanio() {
+    return this.tamanio;
+}
+
 }
 
 module.exports = ListaEnlazada;
