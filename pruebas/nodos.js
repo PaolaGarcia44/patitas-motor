@@ -1,6 +1,7 @@
 
 const Nodo = require("../src/estructuras/Nodo");
 const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
+const RegistroClinico = require("../src/dominio/RegistroClinico");
 
 //dia 1 semana 2: 1 minireto
 
@@ -72,7 +73,7 @@ while (actual !== null) {
     actual = actual.siguiente;
 }
 
-console.log("Costo total:", total); */
+console.log("Costo total:", total); 
 
 //dia 1 semana 2: 2 minireto
 
@@ -463,3 +464,65 @@ function comprobarReferencias(nombre, lista, cabezaEsperada, colaEsperada, taman
     console.log("Tamaño:", lista.tamanio === tamanioEsperado ? "CORRECTO" : "ERROR");
 
 }
+*/
+// ==========================================
+//semana 2: 4 minireto 
+
+
+ // NUEVO MINIRETO: REGISTRO CLÍNICO
+
+// Crear el registro clínico
+const registroGeneral = new RegistroClinico();
+
+// Crear u obtener el historial de Lola
+const historialLolaClinico = registroGeneral.obtenerHistorial("Lola");
+
+// Agregar una atención a Lola
+historialLolaClinico.agregarAlFinal({
+    fecha: "02/02",
+    motivo: "Vacunación anual",
+    veterinario: "Dra. Ríos",
+    costo: 85000
+});
+
+// Crear u obtener el historial de Toby
+const historialTobyClinico = registroGeneral.obtenerHistorial("Toby");
+
+// Agregar una atención a Toby
+historialTobyClinico.agregarAlFinal({
+    fecha: "10/01",
+    motivo: "Consulta por cojera",
+    veterinario: "Dr. Gómez",
+    costo: 60000
+});
+
+// Crear u obtener el historial de Mía
+const historialMiaClinico = registroGeneral.obtenerHistorial("Mía");
+// Registrar primera atención de Mía
+registroGeneral.registrarAtencion("Mía", {
+    fecha: "18/02",
+    motivo: "Esterilización",
+    veterinario: "Dra. Ríos",
+    costo: 280000
+});
+
+// Registrar segunda atención de Mía
+registroGeneral.registrarAtencion("Mía", {
+    fecha: "25/02",
+    motivo: "Control posquirúrgico",
+    veterinario: "Dra. Ríos",
+    costo: 0
+});
+
+// Mostrar los historiales
+console.log("HISTORIAL DE LOLA:");
+console.log(historialLolaClinico.aArreglo());
+
+console.log("HISTORIAL DE TOBY:");
+console.log(historialTobyClinico.aArreglo());
+
+console.log("HISTORIAL DE MÍA:");
+console.log(historialMiaClinico.aArreglo());
+
+
+

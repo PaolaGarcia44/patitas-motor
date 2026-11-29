@@ -248,3 +248,29 @@ Aprendí que tener las referencias `cabeza` y `cola` nos ahorra bastante trabajo
 También entendí que, aunque tengamos una cola, eso no significa que podamos regresar fácilmente al nodo anterior. Para eso necesitaríamos una estructura diferente, como una lista doblemente enlazada.
 
 Me quedó claro que no se trata solamente de hacer que el código funcione, sino de buscar una manera de hacerlo sin darle tantas vueltas al asunto. ¡Quién iba a pensar que conectar unas cajitas tenía tanta ciencia!
+
+# Comparación entre ListaEnlazada y arreglo
+
+En este ejercicio aprendí que las listas enlazadas y los arreglos permiten guardar información, pero cada uno tiene ventajas dependiendo de la operación.
+
+| Operación | Lista enlazada | Arreglo |
+|---|---|---|
+| Agregar al final | O(1) | O(1) amortizado |
+| Agregar al inicio | O(1) | O(n) |
+| Acceder a posición k | O(n) | O(1) |
+| Buscar | O(n) | O(n) |
+| Eliminar el primero | O(1) | O(n) |
+
+**Lo que aprendí:**
+
+La lista enlazada facilita agregar y eliminar elementos al inicio porque solamente debemos actualizar las conexiones.
+
+También puede agregar al final en O(1) gracias a la referencia `cola`.
+
+En cambio, el arreglo permite acceder rápidamente a una posición mediante su índice, pero necesita desplazar elementos cuando agregamos o eliminamos al principio.
+
+**Mi conclusión:**
+
+Me sorprendió descubrir que ninguna estructura es mejor para todo. Cada una tiene sus ventajas y debemos escogerla dependiendo de lo que necesitemos hacer.
+
+¡Resulta que hasta para organizar unas atenciones veterinarias hay que saber escoger bien las herramientas!
