@@ -247,8 +247,6 @@ Aprendí que tener las referencias `cabeza` y `cola` nos ahorra bastante trabajo
 
 También entendí que, aunque tengamos una cola, eso no significa que podamos regresar fácilmente al nodo anterior. Para eso necesitaríamos una estructura diferente, como una lista doblemente enlazada.
 
-Me quedó claro que no se trata solamente de hacer que el código funcione, sino de buscar una manera de hacerlo sin darle tantas vueltas al asunto. ¡Quién iba a pensar que conectar unas cajitas tenía tanta ciencia!
-
 # Comparación entre ListaEnlazada y arreglo
 
 En este ejercicio aprendí que las listas enlazadas y los arreglos permiten guardar información, pero cada uno tiene ventajas dependiendo de la operación.
@@ -273,4 +271,59 @@ En cambio, el arreglo permite acceder rápidamente a una posición mediante su �
 
 Me sorprendió descubrir que ninguna estructura es mejor para todo. Cada una tiene sus ventajas y debemos escogerla dependiendo de lo que necesitemos hacer.
 
-¡Resulta que hasta para organizar unas atenciones veterinarias hay que saber escoger bien las herramientas!
+# Cola FIFO – Recepción de Motor Patitas
+
+En este ejercicio aprendí cómo funciona una cola utilizando nodos. La regla es que la primera mascota que llega es la primera que se atiende.
+
+## Estado inicial: encolar las tres mascotas
+
+Primero llegan Lola, Toby y Mía.
+
+```text
+frente                                      final
+  |                                           |
+  v                                           v
+[LOLA]  →  [TOBY]  →  [MÍA]  →  null
+```
+
+- `frente` apunta a Lola porque fue la primera en llegar.
+- `final` apunta a Mía porque fue la última en ingresar.
+- Cada nodo está conectado con el siguiente.
+
+## Después de desencolar una vez
+
+La recepcionista llama a Lola y la saca de la fila.
+
+```text
+frente                  final
+  |                       |
+  v                       v
+[TOBY]  →  [MÍA]  →  null
+```
+
+Ahora:
+- Lola sale de la cola porque ya fue atendida.
+- `frente` cambia y ahora apunta a Toby.
+- `final` sigue apuntando a Mía.
+- Toby será el próximo en ser atendido.
+
+## Mi conclusión
+
+Me quedó claro que una cola funciona como una fila en la vida real: el primero que llega es el primero que sale.
+
+También entendí que `frente` indica quién sigue para ser atendido y `final` señala quién fue el último en llegar.
+
+### Comparación de rendimiento: Cola enlazada vs. arreglo
+
+| Estructura | Encolar | Desencolar | Tiempo total |
+|---|---:|---:|---:|
+| Cola enlazada | 18 ms | 13 ms | 31 ms |
+| Arreglo | 4 ms | 11.271 ms | 11.275 ms |
+
+Diferencia:
+
+En la cola enlazada, agregar y retirar elementos es O(1) porque solamente actualizamos las referencias frente y final.
+
+En el arreglo, push() es O(1) amortizado, pero shift() es O(n) porque debe desplazar los elementos restantes para retirar el primero.
+
+Mi conclusión: entendí por qué nuestra cola enlazada resulta más eficiente para atender turnos: no necesita mover los demás elementos cada vez que sale una mascota.
