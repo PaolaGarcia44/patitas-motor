@@ -69,6 +69,83 @@ estaVacia() {
 obtenerTamanio() {
     return this.tamanio;
 }
+// Buscar un nodo que cumpla con una condición
+buscar(condicion) {
+    let actual = this.cabeza;
+
+    while (actual !== null) {
+
+        if (condicion(actual.dato)) {
+            return actual.dato;
+        }
+
+        actual = actual.siguiente;
+    }
+
+    return null;
+}
+
+// Insertar un nodo después de un nodo que cumpla con una condición
+insertarDespuesDe(condicion, dato) {
+    let actual = this.cabeza;
+
+    while (actual !== null) {
+
+        if (condicion(actual.dato)) {
+            const nuevo = new Nodo(dato);
+
+            nuevo.siguiente = actual.siguiente;
+            actual.siguiente = nuevo;
+
+            if (actual === this.cola) {
+                this.cola = nuevo;
+            }
+
+            this.tamanio++;
+
+            return true;
+        }
+
+        actual = actual.siguiente;
+    }
+
+    return false;
+}
+
+
+eliminar(condicion) {
+    let actual = this.cabeza;
+    let anterior = null;
+
+    while (actual !== null) {
+
+        if (condicion(actual.dato)) {
+
+            // Si estamos eliminando la cabeza
+            if (anterior === null) {
+                this.cabeza = actual.siguiente;
+            } else {
+                anterior.siguiente = actual.siguiente;
+            }
+
+            // Si estamos eliminando la cola
+            if (actual === this.cola) {
+                this.cola = anterior;
+            }
+
+            this.tamanio--;
+
+            return actual.dato;
+        }
+
+        anterior = actual;
+        actual = actual.siguiente;
+    }
+
+    return null;
+}
+
+
 
 }
 

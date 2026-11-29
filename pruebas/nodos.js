@@ -1,3 +1,4 @@
+
 const Nodo = require("../src/estructuras/Nodo");
 const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
 
@@ -114,3 +115,351 @@ console.log(historialLola.estaVacia());
 console.log("Cantidad de atenciones:");
 console.log(historialLola.obtenerTamanio());
 
+//dia 1 semana 2: 3 minireto
+
+// Función para buscar una vacunación
+function esVacunacion(atencion) {
+    return atencion.motivo === "Vacunación";
+}
+
+// Buscar la atención
+console.log("Atención encontrada:");
+
+console.log(historialLola.buscar(esVacunacion));
+
+// Buscar algo que no existe
+function esCirugia(atencion) {
+    return atencion.motivo === "Cirugía";
+}
+
+console.log("Buscar cirugía:");
+
+console.log(historialLola.buscar(esCirugia));
+
+
+// Agregar control de peso
+historialLola.agregarAlFinal({
+    fecha: "15/03",
+    motivo: "Control de peso",
+    veterinario: "Dr. Gómez",
+    costo: 40000
+});
+
+// Agregar limpieza dental
+historialLola.agregarAlFinal({
+    fecha: "20/05",
+    motivo: "Limpieza dental",
+    veterinario: "Dra. Ríos",
+    costo: 150000
+});
+
+
+// Crear la condición de búsqueda
+function buscarControl(atencion) {
+    return atencion.motivo === "Control de peso";
+}
+
+// Nueva atención que queremos insertar
+const nuevaAtencion = {
+    fecha: "10/04",
+    motivo: "Consulta general",
+    veterinario: "Dr. Gómez",
+    costo: 60000
+};
+
+// Insertar después del control de peso
+const resultado = historialLola.insertarDespuesDe(
+    buscarControl,
+    nuevaAtencion
+);
+
+// Mostrar resultados
+console.log("¿Se pudo insertar?", resultado);
+
+console.log("Historial actualizado:");
+console.dir(historialLola.aArreglo(), { depth: null });
+
+console.log("Tamaño:", historialLola.obtenerTamanio());
+console.log("Última atención:", historialLola.cola.dato);
+
+
+// dia 1 semana 2: 4 minireto
+// ELIMINAR ATENCIONES
+
+// Buscar la primera consulta
+function buscarPrimeraConsulta(atencion) {
+    return atencion.motivo === "Primera consulta";
+}
+
+// Buscar la limpieza dental
+function buscarLimpieza(atencion) {
+    return atencion.motivo === "Limpieza dental";
+}
+
+
+// ==================================
+// CASO 1: ELIMINAR LA CABEZA
+// ==================================
+
+console.log("\nCASO 1: ELIMINAR LA CABEZA");
+
+const eliminadaCabeza = historialLola.eliminar(buscarPrimeraConsulta);
+
+console.log("Atención eliminada:", eliminadaCabeza);
+console.log("Nueva cabeza:", historialLola.cabeza.dato);
+console.log("Cola:", historialLola.cola.dato);
+console.log("Tamaño:", historialLola.tamanio);
+
+
+// ==================================
+// CASO 2: ELIMINAR UN NODO INTERMEDIO
+// ==================================
+
+console.log("\nCASO 2: ELIMINAR UN NODO INTERMEDIO");
+
+// Ya tienes creada la función buscarControl anteriormente
+const eliminadoIntermedio = historialLola.eliminar(buscarControl);
+
+console.log("Atención eliminada:", eliminadoIntermedio);
+console.log("Nueva cabeza:", historialLola.cabeza.dato);
+console.log("Cola:", historialLola.cola.dato);
+console.log("Tamaño:", historialLola.tamanio);
+
+
+// ==================================
+// CASO 3: ELIMINAR LA COLA
+// ==================================
+
+console.log("\nCASO 3: ELIMINAR LA COLA");
+
+const eliminadaCola = historialLola.eliminar(buscarLimpieza);
+
+console.log("Atención eliminada:", eliminadaCola);
+console.log("Nueva cabeza:", historialLola.cabeza.dato);
+console.log("Nueva cola:", historialLola.cola.dato);
+console.log("Tamaño:", historialLola.tamanio);
+
+
+// Mostrar el historial final
+console.log("\nHISTORIAL FINAL:");
+
+console.dir(historialLola.aArreglo(), { depth: null });
+ 
+
+ // DIA 1 SEMANA 2: CASOS BORDE
+
+// Condiciones para las pruebas
+function buscarVacunacionBorde(atencion) {
+    return atencion.motivo === "Vacunación";
+}
+
+function buscarPrimeraConsultaBorde(atencion) {
+    return atencion.motivo === "Primera consulta";
+}
+
+function buscarLimpiezaBorde(atencion) {
+    return atencion.motivo === "Limpieza dental";
+}
+
+function buscarCirugiaBorde(atencion) {
+    return atencion.motivo === "Cirugía";
+}
+
+function buscarControlBorde(atencion) {
+    return atencion.motivo === "Control de peso";
+}
+
+
+// ==========================================
+// CASO 1: ELIMINAR EN UNA LISTA VACÍA
+// ==========================================
+
+console.log("\nCASO 1: ELIMINAR EN LISTA VACÍA");
+
+const listaVacia = new ListaEnlazada();
+
+const eliminadaVacia = listaVacia.eliminar(buscarVacunacionBorde);
+
+console.log("Dato eliminado:", eliminadaVacia);
+console.log("Cabeza:", listaVacia.cabeza);
+console.log("Cola:", listaVacia.cola);
+console.log("Tamaño:", listaVacia.tamanio);
+
+
+// ==========================================
+// CASO 2: ELIMINAR EL ÚNICO NODO
+// ==========================================
+
+console.log("\nCASO 2: ELIMINAR EL ÚNICO NODO");
+
+const listaUnNodo = new ListaEnlazada();
+
+listaUnNodo.agregarAlFinal({
+    fecha: "02/02",
+    motivo: "Vacunación",
+    veterinario: "Dra. Ríos",
+    costo: 85000
+});
+
+const eliminadaUnica = listaUnNodo.eliminar(buscarVacunacionBorde);
+
+console.log("Dato eliminado:", eliminadaUnica);
+console.log("Cabeza:", listaUnNodo.cabeza);
+console.log("Cola:", listaUnNodo.cola);
+console.log("Tamaño:", listaUnNodo.tamanio);
+
+
+// ==========================================
+// CASO 3: ELIMINAR LA CABEZA
+// ==========================================
+
+console.log("\nCASO 3: ELIMINAR LA CABEZA");
+
+const listaCabeza = new ListaEnlazada();
+
+listaCabeza.agregarAlFinal({
+    motivo: "Primera consulta",
+    costo: 50000
+});
+
+listaCabeza.agregarAlFinal({
+    motivo: "Vacunación",
+    costo: 85000
+});
+
+listaCabeza.agregarAlFinal({
+    motivo: "Limpieza dental",
+    costo: 150000
+});
+
+const eliminadaCabezaBorde = listaCabeza.eliminar(buscarPrimeraConsultaBorde);
+
+console.log("Dato eliminado:", eliminadaCabezaBorde);
+console.log("Nueva cabeza:", listaCabeza.cabeza.dato);
+console.log("Cola:", listaCabeza.cola.dato);
+console.log("Tamaño:", listaCabeza.tamanio);
+
+
+// ==========================================
+// CASO 4: ELIMINAR LA COLA
+// ==========================================
+
+console.log("\nCASO 4: ELIMINAR LA COLA");
+
+const listaCola = new ListaEnlazada();
+
+listaCola.agregarAlFinal({
+    motivo: "Vacunación",
+    costo: 85000
+});
+
+listaCola.agregarAlFinal({
+    motivo: "Control de peso",
+    costo: 40000
+});
+
+listaCola.agregarAlFinal({
+    motivo: "Limpieza dental",
+    costo: 150000
+});
+
+const eliminadaColaBorde = listaCola.eliminar(buscarLimpiezaBorde);
+
+console.log("Dato eliminado:", eliminadaColaBorde);
+console.log("Cabeza:", listaCola.cabeza.dato);
+console.log("Nueva cola:", listaCola.cola.dato);
+console.log("Siguiente de la cola:", listaCola.cola.siguiente);
+console.log("Tamaño:", listaCola.tamanio);
+
+
+// ==========================================
+// CASO 5: ELIMINAR ALGO QUE NO EXISTE
+// ==========================================
+
+console.log("\nCASO 5: ELIMINAR ALGO QUE NO EXISTE");
+
+const listaNoExiste = new ListaEnlazada();
+
+listaNoExiste.agregarAlFinal({
+    motivo: "Vacunación",
+    costo: 85000
+});
+
+listaNoExiste.agregarAlFinal({
+    motivo: "Control de peso",
+    costo: 40000
+});
+
+const eliminadaInexistente = listaNoExiste.eliminar(buscarCirugiaBorde);
+
+console.log("Dato eliminado:", eliminadaInexistente);
+console.log("Historial:", listaNoExiste.aArreglo());
+console.log("Tamaño:", listaNoExiste.tamanio);
+
+
+// ==========================================
+// CASO 6: INSERTAR DESPUÉS DE LA COLA
+// ==========================================
+
+console.log("\nCASO 6: INSERTAR DESPUÉS DE LA COLA");
+
+const listaInsertarCola = new ListaEnlazada();
+
+listaInsertarCola.agregarAlFinal({
+    fecha: "02/02",
+    motivo: "Vacunación",
+    veterinario: "Dra. Ríos",
+    costo: 85000
+});
+
+listaInsertarCola.agregarAlFinal({
+    fecha: "15/03",
+    motivo: "Control de peso",
+    veterinario: "Dr. Gómez",
+    costo: 40000
+});
+
+// Nueva atención que vamos a insertar
+const revision = {
+    fecha: "20/04",
+    motivo: "Revisión general",
+    veterinario: "Dra. Ríos",
+    costo: 60000
+};
+
+const insercionCola = listaInsertarCola.insertarDespuesDe(
+    buscarControlBorde,
+    revision
+);
+
+console.log("¿Se pudo insertar?", insercionCola);
+console.log("Historial:", listaInsertarCola.aArreglo());
+console.log("Nueva cola:", listaInsertarCola.cola.dato);
+console.log("Siguiente de la cola:", listaInsertarCola.cola.siguiente);
+console.log("Tamaño:", listaInsertarCola.tamanio);
+
+// Función para comprobar las referencias de la lista
+function comprobarReferencias(nombre, lista, cabezaEsperada, colaEsperada, tamanioEsperado) {
+
+    console.log("\nVerificando:", nombre);
+
+    let cabezaCorrecta;
+    let colaCorrecta;
+
+    if (tamanioEsperado === 0) {
+        cabezaCorrecta = lista.cabeza === null;
+        colaCorrecta = lista.cola === null;
+    } else {
+        cabezaCorrecta = lista.cabeza !== null &&
+            lista.cabeza.dato.motivo === cabezaEsperada;
+
+        colaCorrecta = lista.cola !== null &&
+            lista.cola.dato.motivo === colaEsperada &&
+            lista.cola.siguiente === null;
+    }
+
+    console.log("Cabeza:", cabezaCorrecta ? "CORRECTA" : "ERROR");
+    console.log("Cola:", colaCorrecta ? "CORRECTA" : "ERROR");
+    console.log("Tamaño:", lista.tamanio === tamanioEsperado ? "CORRECTO" : "ERROR");
+
+}

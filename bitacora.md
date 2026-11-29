@@ -183,3 +183,68 @@ cabeza
 - nuevo.siguiente apunta al nodo A.
 - cabeza ahora apunta al nodo nuevo.
 - Los demás nodos conservan sus conexiones.
+
+# Complejidad de las operaciones de la lista enlazada
+
+En este minireto aprendí que no todas las operaciones de una lista enlazada tienen la misma complejidad. Algunas son bastante rápidas porque ya tenemos referencias como `cabeza` y `cola`, mientras que otras necesitan recorrer varios nodos para encontrar lo que estamos buscando.
+
+Esta es la complejidad de cada operación que construimos:
+
+| Operación | Complejidad | ¿Por qué? |
+|---|---|---|
+| `agregarAlInicio()` | O(1) | Solo necesitamos conectar el nuevo nodo con la cabeza y actualizarla. |
+| `agregarAlFinal()` | O(1) | Ya tenemos la referencia `cola`, así que no necesitamos recorrer la lista. |
+| `estaVacia()` | O(1) | Solo comprobamos si el tamaño es cero. |
+| `obtenerTamanio()` | O(1) | Simplemente devolvemos el valor de `tamanio`. |
+| `recorrer()` | O(n) | Tenemos que visitar todos los nodos para ejecutar la función. |
+| `aArreglo()` | O(n) | Recorremos la lista y guardamos cada dato en un arreglo. |
+| `buscar()` | O(n) | En el peor caso debemos revisar todos los nodos para encontrar lo que buscamos. |
+| `insertarDespuesDe()` | O(n) | Primero debemos encontrar el nodo donde queremos insertar y después realizar la conexión. |
+| `eliminar()` | O(n) | Necesitamos recorrer la lista para encontrar el nodo y conocer cuál es el anterior. |
+
+## ¿Por qué eliminar la cola requiere recorrer la lista?
+
+Esta fue una de las cosas que más me llamó la atención.
+
+Al principio pensaba que eliminar el último nodo sería muy fácil, porque ya tenemos una referencia llamada `cola` que nos indica dónde termina la lista.
+
+Pero resulta que hay un detalle: nuestra lista es simplemente enlazada, es decir, cada nodo solamente conoce al siguiente, no al anterior.
+
+Por ejemplo, tenemos:
+
+```text
+cabeza
+  |
+  v
+[NODO A] → [NODO B] → [NODO C] → null
+                              ↑
+                             cola
+```
+
+Si queremos eliminar el nodo C, necesitamos que el nodo B se convierta en la nueva cola y que su propiedad `siguiente` quede en `null`.
+
+El problema es que la cola solamente nos permite llegar al nodo C. No tenemos una conexión directa para regresar al nodo B.
+
+Por eso debemos comenzar desde la cabeza y recorrer los nodos hasta encontrar al que está antes de la cola.
+
+```text
+[NODO A] → [NODO B] → [NODO C]
+
+              |
+              v
+       Nueva cola
+
+[NODO A] → [NODO B] → null
+```
+
+Por esta razón, eliminar la cola tiene una complejidad O(n).
+
+## Mi conclusión
+
+La verdad, me sorprendió ver todo lo que se puede hacer con una estructura que al principio parecía solamente un montón de cajitas conectadas.
+
+Aprendí que tener las referencias `cabeza` y `cola` nos ahorra bastante trabajo al agregar elementos, porque no necesitamos recorrer toda la lista.
+
+También entendí que, aunque tengamos una cola, eso no significa que podamos regresar fácilmente al nodo anterior. Para eso necesitaríamos una estructura diferente, como una lista doblemente enlazada.
+
+Me quedó claro que no se trata solamente de hacer que el código funcione, sino de buscar una manera de hacerlo sin darle tantas vueltas al asunto. ¡Quién iba a pensar que conectar unas cajitas tenía tanta ciencia!
