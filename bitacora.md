@@ -327,3 +327,57 @@ En la cola enlazada, agregar y retirar elementos es O(1) porque solamente actual
 En el arreglo, push() es O(1) amortizado, pero shift() es O(n) porque debe desplazar los elementos restantes para retirar el primero.
 
 Mi conclusión: entendí por qué nuestra cola enlazada resulta más eficiente para atender turnos: no necesita mover los demás elementos cada vez que sale una mascota.
+
+Cálculo manual para la bitácora
+Orden	Mascota	Tipo	Llegada	Inicio de atención	Finaliza
+1	Toby	General	08:00	08:00	08:20
+2	Luna	Urgencia	08:10	08:20	08:40
+3	Kira	Urgencia	08:25	08:40	09:00
+4	Rocky	Urgencia	09:00	09:00	09:20
+5	Max	General	08:05	09:20	09:40
+6	Simón	General	08:20	09:40	10:00
+7	Nala	General	08:40	10:00	10:20
+
+¿Por qué queda así?
+1. 08:00: Toby comienza porque es el único que ha llegado.
+2. 08:20: Toby termina. Luna ya llegó y tiene prioridad.
+3. 08:40: Kira espera desde las 08:25 y tiene prioridad.
+4. 09:00: Rocky acaba de llegar y se atiende antes que las consultas generales.
+5. 09:20: Ya no hay urgencias. Comienza Max.
+6. 09:40: Sigue Simón.
+7. 10:00: Finalmente se atiende Nala.
+Conclusión para la bitácora
+La parte que más me llamó la atención fue entender que no basta con organizar las urgencias primero. También debemos revisar la hora de llegada, porque no podemos atender a una mascota que todavía no está en la clínica.
+
+La atención termina a las 10:20 a. m. y se respeta la prioridad sin interrumpir ninguna consulta que ya comenzó.
+
+### Comparación del cálculo manual y el programa
+
+Al comparar los resultados, comprobé que los promedios de espera coinciden.
+
+- **Urgencias:** 8.33 minutos.
+- **Generales:** 58.75 minutos.
+
+No encontré diferencias entre el cálculo manual y el resultado del programa. Por lo tanto, no fue necesario realizar correcciones.
+
+**Conclusión:** La simulación respeta la prioridad de las urgencias y calcula correctamente los tiempos de espera.
+
+
+### Comparación del cálculo manual con el programa
+
+Al ejecutar la simulación y comparar los resultados con los cálculos que había realizado manualmente, comprobé que todos coincidían.
+
+El programa respetó el orden de llegada y la prioridad de las urgencias cuando el consultorio quedaba libre.
+
+También comprobé que los promedios de espera eran correctos:
+
+- Urgencias: 8.33 minutos.
+- Generales: 58.75 minutos.
+
+**Síntoma:** No se presentaron diferencias entre los resultados.
+
+**Hipótesis:** La lógica de las colas y la simulación estaban funcionando correctamente.
+
+**Corrección:** No fue necesario realizar cambios en el código.
+
+**Conclusión:** La simulación funcionó como esperaba y permitió comprobar cómo las urgencias tienen prioridad sobre las consultas generales.

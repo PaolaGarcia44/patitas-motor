@@ -1,5 +1,6 @@
 
 const Cola = require("../src/estructuras/Cola");
+const Recepcion = require ("../src/dominio/Recepcion");
 /*
 // Crear una cola
 const recepcion = new Cola();
@@ -198,7 +199,7 @@ console.table([
         resultado: colaTurnos.tamanio()
     }
 ]);
-*/
+
 
 // ==========================================
 // COMPARACIÓN: COLA ENLAZADA VS ARREGLO
@@ -302,5 +303,84 @@ console.table([
 
 console.log("Cola vacía:", colaPrueba.estaVacia());
 console.log("Arreglo vacío:", arreglo.length === 0);
+*/
 
 
+// Crear la recepción
+const recepcion = new Recepcion();
+
+// Registrar los turnos del sábado
+const turnos = [
+    {
+        hora: "08:00",
+        mascota: "Toby",
+        tipo: "General",
+        motivo: "Control de vacunas"
+    },
+    {
+        hora: "08:05",
+        mascota: "Max",
+        tipo: "General",
+        motivo: "Revisión de piel"
+    },
+    {
+        hora: "08:10",
+        mascota: "Luna",
+        tipo: "Urgencia",
+        motivo: "Intoxicación"
+    },
+    {
+        hora: "08:20",
+        mascota: "Simón",
+        tipo: "General",
+        motivo: "Corte de uñas"
+    },
+    {
+        hora: "08:25",
+        mascota: "Kira",
+        tipo: "Urgencia",
+        motivo: "Herida en pata"
+    },
+    {
+        hora: "08:40",
+        mascota: "Nala",
+        tipo: "General",
+        motivo: "Desparasitación"
+    },
+    {
+        hora: "09:00",
+        mascota: "Rocky",
+        tipo: "Urgencia",
+        motivo: "Dificultad para respirar"
+    }
+];
+
+// Registrar todas las llegadas
+for (const turno of turnos) {
+    recepcion.registrarLlegada(turno);
+}
+
+// Consultar las mascotas que serán atendidas
+console.log("ORDEN DE ATENCIÓN:");
+
+const ordenAtencion = [];
+
+let turno = recepcion.llamarSiguiente();
+let numero = 1;
+
+while (turno !== null) {
+
+    ordenAtencion.push({
+        orden: numero,
+        mascota: turno.mascota,
+        tipo: turno.tipo,
+        horaLlegada: turno.hora,
+        motivo: turno.motivo
+    });
+
+    numero++;
+
+    turno = recepcion.llamarSiguiente();
+}
+
+console.table(ordenAtencion);
