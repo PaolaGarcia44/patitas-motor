@@ -396,3 +396,16 @@ Durante la prueba comprobé que:
 - El último intento de rehacer no produce cambios porque la pila está vacía.
 
 **Conclusión:** El sistema cumple la regla de deshacer y rehacer utilizando dos pilas LIFO. También comprobé que una acción nueva elimina la posibilidad de recuperar acciones deshechas anteriormente.
+
+### Estructuras del motor Patitas
+
+| Estructura | Principio | Uso en Patitas | Complejidad |
+|---|---|---|---|
+| Lista enlazada | Secuencial | Guarda las atenciones de cada mascota. | Buscar y eliminar: O(n). |
+| Cola | FIFO | Organiza las mascotas que esperan turno. | Agregar y retirar: O(1). |
+| Pila | LIFO | Permite deshacer y rehacer cambios. | Apilar y desapilar: O(1). |
+| Nodo | Enlace | Une los datos de las listas, colas y pilas. | Crear y enlazar: O(1). |
+
+### Lo que aprendí
+
+Con este trabajo aprendí que cada estructura tiene su función. La cola organiza los turnos, la pila ayuda a corregir errores y la lista guarda los historiales. También entendí que algunas operaciones son más rápidas que otras, dependiendo de cómo se hagan.
