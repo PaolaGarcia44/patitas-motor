@@ -381,3 +381,18 @@ También comprobé que los promedios de espera eran correctos:
 **Corrección:** No fue necesario realizar cambios en el código.
 
 **Conclusión:** La simulación funcionó como esperaba y permitió comprobar cómo las urgencias tienen prioridad sobre las consultas generales.
+
+
+### Prueba de deshacer y rehacer
+
+Realicé la secuencia: agregar A, agregar B, eliminar A, deshacer, deshacer, rehacer, agregar C y rehacer.
+
+Durante la prueba comprobé que:
+
+- Las acciones nuevas se guardan en la pila de deshacer.
+- Al deshacer, la acción pasa a la pila de rehacer.
+- Al rehacer, la acción regresa a la pila de deshacer.
+- Al agregar C, la pila de rehacer se vacía.
+- El último intento de rehacer no produce cambios porque la pila está vacía.
+
+**Conclusión:** El sistema cumple la regla de deshacer y rehacer utilizando dos pilas LIFO. También comprobé que una acción nueva elimina la posibilidad de recuperar acciones deshechas anteriormente.
