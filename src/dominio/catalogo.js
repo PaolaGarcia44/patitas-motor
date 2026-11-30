@@ -118,6 +118,126 @@ function profundidad(categoria) {
     return mayor + 1;
 }
 
+// Buscar un servicio por su nombre
+function buscarServicio(categoria, nombre) {
+
+    // Buscar en los servicios de la categoría actual
+    for (let i = 0; i < categoria.servicios.length; i++) {
+
+        if (categoria.servicios[i].nombre === nombre) {
+            return categoria.servicios[i];
+        }
+    }
+
+    // Buscar en las subcategorías
+    for (let i = 0; i < categoria.subcategorias.length; i++) {
+
+        const encontrado = buscarServicio(
+            categoria.subcategorias[i],
+            nombre
+        );
+
+        // Si lo encuentra, termina la búsqueda
+        if (encontrado !== null) {
+            return encontrado;
+        }
+    }
+
+    // Si no existe en ninguna categoría
+    return null;
+}
+
+// Buscar la ruta completa de un servicio
+function rutaDeServicio(categoria, nombre) {
+
+    // Revisar los servicios de la categoría actual
+    for (let i = 0; i < categoria.servicios.length; i++) {
+
+        if (categoria.servicios[i].nombre === nombre) {
+            return [categoria.nombre, nombre];
+        }
+    }
+
+    // Buscar en las subcategorías
+    for (let i = 0; i < categoria.subcategorias.length; i++) {
+
+        const rutaHija = rutaDeServicio(
+            categoria.subcategorias[i],
+            nombre
+        );
+
+        // Si encuentra el servicio, arma la ruta completa
+        if (rutaHija !== null) {
+
+            let rutaCompleta = [categoria.nombre];
+
+            for (let j = 0; j < rutaHija.length; j++) {
+                rutaCompleta.push(rutaHija[j]);
+            }
+
+            return rutaCompleta;
+        }
+    }
+
+    // Si no encuentra el servicio
+    return null;
+}
+
+// Sumar los precios de todos los servicios
+function sumarServicios(categoria) {
+    let total = 0;
+
+    // Sumar los servicios de la categoría actual
+    for (let i = 0; i < categoria.servicios.length; i++) {
+        total += categoria.servicios[i].precio;
+    }
+
+    // Sumar los servicios de las subcategorías
+    for (let i = 0; i < categoria.subcategorias.length; i++) {
+        total += sumarServicios(categoria.subcategorias[i]);
+    }
+
+    return total;
+}
+
+// Calcular el precio del paquete con descuento
+function precioPaquete(categoria) {
+    let total = sumarServicios(categoria);
+
+    let descuento = total * 0.10;
+
+    return total - descuento;
+}
+
+// Buscar servicios según un rango de precios
+function serviciosEnRango(categoria, min, max) {
+    let encontrados = [];
+
+    // Revisar los servicios de la categoría actual
+    for (let i = 0; i < categoria.servicios.length; i++) {
+        let servicio = categoria.servicios[i];
+
+        if (servicio.precio >= min && servicio.precio <= max) {
+            encontrados.push(servicio);
+        }
+    }
+
+    // Revisar las subcategorías
+    for (let i = 0; i < categoria.subcategorias.length; i++) {
+        let resultado = serviciosEnRango(
+            categoria.subcategorias[i],
+            min,
+            max
+        );
+
+        // Agregar los servicios encontrados
+        for (let j = 0; j < resultado.length; j++) {
+            encontrados.push(resultado[j]);
+        }
+    }
+
+    return encontrados;
+}
 // Probar la función
 console.log("Total de servicios:", contarServicios(catalogo));
 
@@ -126,4 +246,77 @@ listarCatalogo(catalogo, 0);
 
 console.log("\nPROFUNDIDAD DEL CATÁLOGO:");
 console.log(profundidad(catalogo));
+
+console.log("\nBUSCAR SERVICIO:");
+
+console.log(buscarServicio(catalogo, "Gata"));
+
+console.log(buscarServicio(catalogo, "Baño"));
+
+console.log("\nRUTAS DE SERVICIOS:");
+
+console.log(rutaDeServicio(catalogo, "Gata"));
+
+console.log(rutaDeServicio(catalogo, "Dermatología"));
+
+console.log(rutaDeServicio(catalogo, "Baño"));
+
+console.log("\nPRECIO DE PAQUETES:");
+
+console.log(
+    "Paquete de Cirugías:",
+    precioPaquete(catalogo.subcategorias[1])
+);
+
+console.log(
+    "Paquete completo:",
+    precioPaquete(catalogo)
+);
+
+console.log("\nSERVICIOS ENTRE 80.000 Y 120.000:");
+
+console.table(serviciosEnRango(catalogo, 80000, 120000));
+
+// PRUEBAS DE BÚSQUEDA
+
+console.log("\n===== PRUEBAS DE BUSQUEDA =====");
+
+// Servicio del primer nivel
+console.log("\nServicio: Rabia");
+console.log(buscarServicio(catalogo, "Rabia"));
+console.log(rutaDeServicio(catalogo, "Rabia"));
+
+// Servicio del nivel más profundo
+console.log("\nServicio: Examen ocular");
+console.log(buscarServicio(catalogo, "Examen ocular"));
+console.log(rutaDeServicio(catalogo, "Examen ocular"));
+
+// Servicio que no existe
+console.log("\nServicio: Baño");
+console.log(buscarServicio(catalogo, "Baño"));
+console.log(rutaDeServicio(catalogo, "Baño"));
+
+
+// PRUEBAS DE SERVICIOS POR RANGO DE PRECIO
+
+console.log("\n===== SERVICIOS EN RANGO =====");
+
+console.log("Precio de Rabia:");
+console.table(serviciosEnRango(catalogo, 45000, 45000));
+
+console.log("Precio de Examen ocular:");
+console.table(serviciosEnRango(catalogo, 95000, 95000));
+
+console.log("Rango sin resultados:");
+console.table(serviciosEnRango(catalogo, 999999, 1000000));
+
+
+// PRUEBAS GENERALES DEL CATALOGO
+
+console.log("\nTotal de servicios:", contarServicios(catalogo));
+
+console.log("\nProfundidad:", profundidad(catalogo));
+
+console.log("\nPaquete de Cirugías:");
+console.log(precioPaquete(catalogo.subcategorias[1]));
 module.exports = catalogo;

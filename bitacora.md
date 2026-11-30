@@ -436,3 +436,33 @@ Cuando termina de recorrer las subcategorías, regresa a Cirugías y suma los re
 **Resultado final: 3 servicios.**
 
 Con esta traza entendí que la función va entrando en cada categoría y luego regresa para juntar los resultados. 
+
+### Error común: aplicar el descuento en cada llamada recursiva
+
+Un error que se puede cometer en este ejercicio es aplicar el 10 % de descuento cada vez que la función entra en una subcategoría.
+
+Por ejemplo, en el paquete de Cirugías tenemos:
+
+| Servicio | Precio |
+|---|---:|
+| Gata | $280.000 |
+| Perra | $350.000 |
+| Con anestesia | $150.000 |
+| **Total** | **$780.000** |
+
+El cálculo correcto sería:
+
+- Total: $780.000.
+- Descuento del 10 %: $78.000.
+- Precio final: **$702.000**.
+
+Pero si aplicamos el descuento en cada llamada:
+
+1. Esterilización: $630.000 - 10 % = $567.000.
+2. Limpieza dental: $150.000 - 10 % = $135.000.
+3. Sumamos los resultados: $567.000 + $135.000 = $702.000.
+4. Aplicamos otro 10 % en Cirugías: $702.000 - $70.200 = **$631.800**.
+
+El resultado sería incorrecto porque terminamos aplicando el descuento varias veces.
+
+**Lo que aprendí:** primero debemos sumar todos los servicios de las categorías y subcategorías. Después, cuando tengamos el total, aplicamos el 10 % una sola vez. Así evitamos descontar de más y cobrar un precio equivocado.
