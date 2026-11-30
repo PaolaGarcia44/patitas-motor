@@ -409,3 +409,30 @@ Durante la prueba comprobé que:
 ### Lo que aprendí
 
 Con este trabajo aprendí que cada estructura tiene su función. La cola organiza los turnos, la pila ayuda a corregir errores y la lista guarda los historiales. También entendí que algunas operaciones son más rápidas que otras, dependiendo de cómo se hagan.
+
+### Bitácora – Recursividad en el catálogo de Patitas
+
+Antes de empezar a programar, revisé qué debe hacer cada función y cómo se puede resolver por partes.
+
+| Función | Caso base | Reducción | Combinación |
+|---|---|---|---|
+| `contarServicios()` | Cuando una categoría ya no tiene subcategorías. | Recorrer cada subcategoría y contar sus servicios. | Sumar los servicios de la categoría con los resultados de sus subcategorías. |
+| `listarServicios()` | Cuando ya no hay más subcategorías para recorrer. | Entrar en cada subcategoría para buscar sus servicios. | Juntar los servicios encontrados y mostrarlos con el nombre de su categoría. |
+| `calcularProfundidad()` | Cuando una categoría no tiene subcategorías, su profundidad es 1. | Calcular la profundidad de cada subcategoría. | Tomar la profundidad más grande y sumarle 1. |
+
+### Lo que entendí
+
+Me di cuenta de que la recursividad sirve para recorrer información que está dentro de otras categorías. En este caso, cada función revisa una categoría y va entrando en sus subcategorías hasta llegar al final. Después junta los resultados para obtener el total, mostrar los servicios o conocer qué tan profundo es el catálogo.
+
+
+### Traza de la pila – Categoría Cirugías
+
+Primero, la función entra a Cirugías y encuentra que no tiene servicios propios. Después revisa sus subcategorías.
+
+En Esterilización encuentra 2 servicios (Gata y Perra), luego pasa a Limpieza dental y encuentra 1 servicio (Con anestesia).
+
+Cuando termina de recorrer las subcategorías, regresa a Cirugías y suma los resultados: 0 + 2 + 1 = 3.
+
+**Resultado final: 3 servicios.**
+
+Con esta traza entendí que la función va entrando en cada categoría y luego regresa para juntar los resultados. 
