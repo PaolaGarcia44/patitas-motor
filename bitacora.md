@@ -466,3 +466,52 @@ Pero si aplicamos el descuento en cada llamada:
 El resultado sería incorrecto porque terminamos aplicando el descuento varias veces.
 
 **Lo que aprendí:** primero debemos sumar todos los servicios de las categorías y subcategorías. Después, cuando tengamos el total, aplicamos el 10 % una sola vez. Así evitamos descontar de más y cobrar un precio equivocado.
+
+### Impresión del historial al revés
+
+Implementé `imprimirAlReves()` usando recursividad para mostrar las atenciones desde la más reciente hasta la más antigua.
+
+Primero, la función avanza por los nodos hasta llegar al final de la lista. Después empieza a regresar e imprime cada atención.
+
+Me di cuenta de que la pila de llamadas hace el trabajo de guardar el orden de las funciones pendientes. Por eso no tuve que crear otra pila ni utilizar arreglos.
+
+**Lo que aprendí:** la recursividad permite recorrer la lista hacia adelante y mostrar los datos al revés, aprovechando el regreso de las llamadas.
+
+### Comparación de operaciones: iterativas y recursivas
+
+| Operación | Tiempo | Memoria |
+|---|---|---|
+| Contar elementos (iterativa) | O(n) | O(1) |
+| Contar elementos (recursiva) | O(n) | O(n) |
+| Sumar costos (iterativa) | O(n) | O(1) |
+| Sumar costos (recursiva) | O(n) | O(n) |
+| Buscar (iterativa) | O(n) | O(1) |
+| Buscar (recursiva) | O(n) | O(n) |
+| Imprimir al revés (iterativa)* | O(n) | O(n) |
+| Imprimir al revés (recursiva) | O(n) | O(n) |
+
+*Para imprimir al revés de forma iterativa normalmente se necesita una pila auxiliar.*
+
+### Lo que aprendí
+
+Me di cuenta de que las dos versiones pueden hacer el mismo trabajo, pero no gastan la misma memoria. La iterativa usa menos espacio porque va pasando de nodo en nodo. La recursiva va guardando llamadas en la pila y, cuando hay muchos datos, puede quedarse sin espacio, como me pasó con las 100.000 atenciones.
+
+En conclusión, no siempre lo recursivo es mejor; toca saber cuándo conviene usar cada forma.
+
+
+### Decisión de las versiones oficiales
+
+Después de hacer las pruebas, decidí dejar estas versiones en el motor de Patitas:
+
+| Operación | Versión elegida | ¿Por qué? |
+|---|---|---|
+| Contar atenciones | Iterativa | Usa menos memoria y funciona mejor con listas grandes. |
+| Sumar costos | Iterativa | Hace la suma sin llenar la pila de llamadas. |
+| Buscar una atención | Iterativa | Encuentra los datos sin tantas llamadas adicionales. |
+| Imprimir al revés | Recursiva | Permite mostrar las atenciones desde la más reciente sin usar arreglos ni otra pila. |
+
+### Lo que aprendí
+
+Me di cuenta de que no siempre la recursividad es la mejor opción. Aunque ayuda a escribir algunas funciones de manera sencilla, también puede consumir mucha memoria.
+
+Por eso prefiero dejar las operaciones principales en su versión iterativa y usar la recursividad cuando realmente sea útil.

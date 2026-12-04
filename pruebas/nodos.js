@@ -2,7 +2,7 @@
 const Nodo = require("../src/estructuras/Nodo");
 const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
 const RegistroClinico = require("../src/dominio/RegistroClinico");
-
+const Editor = require("../src/dominio/Editor");
 //dia 1 semana 2: 1 minireto
 
 /* // Primera atención: vacunación
@@ -524,5 +524,102 @@ console.log(historialTobyClinico.aArreglo());
 console.log("HISTORIAL DE MÍA:");
 console.log(historialMiaClinico.aArreglo());
 
+// COMPARAR VERSIONES ITERATIVAS Y RECURSIVAS
 
+console.log("\n========== COMPARACIÓN DE FUNCIONES ==========");
 
+// Función iterativa para sumar los costos
+function costoTotalIterativo(historial) {
+    let total = 0;
+    let actual = historial.cabeza;
+
+    while (actual !== null) {
+        total += actual.dato.costo;
+        actual = actual.siguiente;
+    }
+
+    return total;
+}
+
+const mascotasPrueba = ["Lola", "Toby", "Mía"];
+
+for (let i = 0; i < mascotasPrueba.length; i++) {
+
+    const mascota = mascotasPrueba[i];
+
+    // Obtener historial desde el registro general
+    const historial = registroGeneral.obtenerHistorial(mascota);
+
+    console.log("\nMascota:", mascota);
+
+    // COMPARAR TAMAÑO
+    const tamanioIterativo = historial.obtenerTamanio();
+    const tamanioRecursivo = historial.tamanioRecursivo();
+
+    console.log("\nTamaño iterativo:", tamanioIterativo);
+    console.log("Tamaño recursivo:", tamanioRecursivo);
+    console.log("¿Coinciden?", tamanioIterativo === tamanioRecursivo);
+
+    // COMPARAR COSTOS
+    const costoIterativo = costoTotalIterativo(historial);
+    const costoRecursivo = historial.costoTotalRecursivo();
+
+    console.log("\nCosto iterativo:", costoIterativo);
+    console.log("Costo recursivo:", costoRecursivo);
+    console.log("¿Coinciden?", costoIterativo === costoRecursivo);
+
+    // COMPARAR BÚSQUEDAS
+    const condicion = function(atencion) {
+        return atencion.motivo !== undefined;
+    };
+
+    const busquedaIterativa = historial.buscar(condicion);
+    const busquedaRecursiva = historial.buscarRecursivo(condicion);
+
+    console.log("\nBúsqueda iterativa:", busquedaIterativa);
+    console.log("Búsqueda recursiva:", busquedaRecursiva);
+
+    console.log(
+        "¿Coinciden?",
+        JSON.stringify(busquedaIterativa) ===
+        JSON.stringify(busquedaRecursiva)
+    );
+}
+
+// ==========================================
+// PRUEBA CON 100.000 ATENCIONES
+// ==========================================
+
+console.log("\nPRUEBA DE 100.000 ATENCIONES");
+
+const listaGrande = new ListaEnlazada();
+
+// Generar 100.000 atenciones
+for (let i = 1; i <= 100000; i++) {
+
+    listaGrande.agregarAlFinal({
+        fecha: "01/01",
+        motivo: "Atención generada " + i,
+        veterinario: "Veterinario de prueba",
+        costo: 1000
+    });
+}
+
+console.log("Atenciones creadas:", listaGrande.obtenerTamanio());
+
+// Ejecutar el método recursivo
+console.log("\nEjecutando tamanioRecursivo...");
+
+try {
+    const resultado = listaGrande.tamanioRecursivo();
+
+    console.log("Total contado:", resultado);
+
+} catch (error) {
+    console.log("La recursividad no pudo completar el recorrido.");
+    console.log("Tipo de error:", error.name);
+    console.log("Mensaje:", error.message);
+}
+
+// Comprobar que la lista sigue teniendo sus elementos
+console.log("\nTamaño de la lista:", listaGrande.obtenerTamanio());

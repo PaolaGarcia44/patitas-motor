@@ -146,12 +146,17 @@ console.log("Generales:", promedio(generales), "minutos");
 console.log("\n========== HISTORIALES CLÍNICOS ACTUALIZADOS ==========");
 
 for (const turno of turnos) {
-
     console.log("\nMascota:", turno.mascota);
 
     const historial = editor.registro.obtenerHistorial(turno.mascota);
 
+    // Mostrar el historial normal
+    console.log("Historial completo:");
     console.table(historial.aArreglo());
+
+    // Mostrar el historial al revés
+    console.log("Historial del más reciente al más antiguo:");
+    historial.imprimirAlReves();
 }
 
 // VALIDACIÓN DE SALA VACÍA
@@ -162,3 +167,4 @@ console.log("Intentando llamar a una mascota...");
 const siguiente = recepcion.llamarSiguiente();
 
 console.log("Resultado:", siguiente);
+
