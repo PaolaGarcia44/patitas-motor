@@ -1,79 +1,174 @@
-# Patitas Motor
 
-## Descripción
+# PATITAS MOTOR V1.0
 
-Patitas Motor es un proyecto desarrollado en JavaScript para organizar la recepción de una veterinaria. Permite registrar las mascotas que llegan, organizar sus turnos y guardar sus atenciones en un historial clínico.
+## 1. Descripción del proyecto
 
-## Funcionalidades
+Patitas Motor es un sistema desarrollado en JavaScript para simular la gestión de una recepción veterinaria.
 
-- Registrar la llegada de las mascotas.
-- Dar prioridad a las urgencias sobre las consultas generales.
-- Organizar los turnos mediante una cola.
-- Calcular las horas de atención y los tiempos de espera.
-- Obtener el promedio de espera de urgencias y consultas generales.
-- Guardar las atenciones en el historial clínico de cada mascota.
-- Deshacer y rehacer cambios usando pilas.
-- Corregir registros realizados en la mascota equivocada.
-- Validar que no se intente llamar a una mascota cuando la sala está vacía.
-- Mostrar un reporte final con los turnos y los historiales actualizados.
+El proyecto permite organizar la atención de mascotas, administrar turnos, gestionar historiales clínicos, registrar servicios veterinarios y corregir errores mediante operaciones de deshacer y rehacer.
 
-## Estructuras utilizadas
+Su desarrollo utiliza estructuras de datos y algoritmos para resolver situaciones comunes dentro de una veterinaria.
 
-| Estructura | Principio | Función |
-|---|---|---|
-| Nodo | Enlace | Conecta los elementos. |
-| Lista enlazada | Secuencial | Guarda los historiales clínicos. |
-| Cola | FIFO | Organiza las mascotas que esperan. |
-| Pila | LIFO | Permite deshacer y rehacer acciones. |
+## 2. Estructuras de datos implementadas
 
-## Cómo ejecutar el proyecto
+### Nodo
+Es la unidad básica utilizada para construir estructuras enlazadas. Cada nodo almacena un dato y una referencia al siguiente nodo.
 
-Se necesita tener Node.js instalado.
+**Uso en Patitas:** permite conectar los elementos de las listas, colas y pilas.
 
-1. Abrir la terminal en la carpeta del proyecto.
-2. Ejecutar la simulación con el siguiente comando:
+### Lista enlazada
+Permite almacenar y administrar elementos conectados mediante nodos.
+
+**Uso en Patitas:**
+- Almacenar los historiales clínicos de las mascotas.
+- Agregar y eliminar registros.
+- Buscar atenciones.
+- Consultar los historiales en orden inverso.
+- Calcular cantidades y costos mediante recursividad.
+
+### Cola (FIFO)
+Organiza los elementos según el orden en que ingresan: el primero en entrar es el primero en salir.
+
+**Uso en Patitas:** administrar los turnos de atención de las mascotas, respetando la prioridad de las urgencias frente a las atenciones generales.
+
+### Pila (LIFO)
+Organiza los elementos de manera que el último en entrar es el primero en salir.
+
+**Uso en Patitas:** implementar las operaciones de deshacer y rehacer para corregir registros de atención.
+
+### Catálogo jerárquico
+Organiza los servicios veterinarios mediante categorías y subcategorías.
+
+**Uso en Patitas:**
+- Consultar los servicios disponibles.
+- Buscar servicios por nombre.
+- Obtener la ruta de cada servicio dentro del catálogo.
+- Calcular la profundidad de las categorías.
+- Sumar precios y calcular paquetes con descuento.
+- Filtrar servicios por rango de precios.
+
+Se utilizan funciones recursivas para recorrer las diferentes categorías.
+
+## 3. Funcionalidades principales
+
+- Registro y organización de turnos.
+- Atención de mascotas según el tipo de servicio.
+- Cálculo de tiempos de espera promedio.
+- Administración de historiales clínicos.
+- Registro y corrección de atenciones.
+- Operaciones de deshacer y rehacer.
+- Consulta de servicios y precios.
+- Cálculo de paquetes con descuentos.
+
+## 4. Tecnologías utilizadas
+
+- JavaScript.
+- Node.js.
+- Estructuras de datos.
+- Algoritmos de búsqueda y recorrido.
+- Recursividad.
+- Módulos CommonJS (`require` y `module.exports`).
+
+## 5. Cómo ejecutar el proyecto
+
+Es necesario tener Node.js instalado.
+
+### Ejecutar la demostración
+
+Desde la carpeta principal del proyecto, ejecutar:
 
 ```bash
-node src/simulacion.js
+node demo.js
 ```
 
-## ¿Qué muestra la simulación?
+Este comando ejecuta la demostración general de Patitas Motor, incluyendo el catálogo de servicios, la simulación de atención, la corrección de errores y los historiales clínicos.
 
-Al ejecutar el programa se puede observar:
+### Ejecutar las pruebas finales
 
-- El orden en que son atendidas las mascotas.
-- La hora de llegada y de atención.
-- Los minutos de espera de cada mascota.
-- El promedio de espera según el tipo de atención.
-- Los historiales clínicos actualizados.
-- Una prueba de corrección de un registro equivocado.
-- La validación cuando no hay mascotas esperando.
+Ejecutar el siguiente comando:
 
-## Estructura del proyecto
+```bash
+node pruebas/todo.js
+```
+
+Las pruebas verifican el funcionamiento de las estructuras Nodo, Cola, Pila y ListaEnlazada.
+
+Cada prueba muestra:
+
+- `OK`: cuando el comportamiento esperado se cumple.
+- `FALLA`: cuando se presenta un resultado diferente al esperado.
+
+Actualmente se cuenta con 19 pruebas que verifican casos normales y casos borde.
+
+## 6. Estructura del proyecto
 
 ```text
 patitas-motor/
 │
 ├── src/
-│   ├── dominio/
-│   │   ├── Recepcion.js
-│   │   ├── Editor.js
-│   │   └── RegistroClinico.js
-│   │
 │   ├── estructuras/
 │   │   ├── Nodo.js
-│   │   ├── ListaEnlazada.js
 │   │   ├── Cola.js
-│   │   └── Pila.js
+│   │   ├── Pila.js
+│   │   └── ListaEnlazada.js
 │   │
+│   ├── dominio/
+│   │   ├── Recepcion.js
+│   │   └── Editor.js
+│   │
+│   ├── catalogo.js
 │   └── simulacion.js
 │
-├── README.md
-└── RENDIMIENTO.md
+├── pruebas/
+│   └── todo.js
+│
+├── demo.js
+└── README.md
 ```
 
-## Lo aprendido
+## 7. Resultados
 
-Durante el desarrollo aprendí a trabajar con estructuras de datos como listas enlazadas, colas y pilas. También practiqué cómo organizar turnos, calcular tiempos de espera, guardar información y corregir errores sin tener que modificar los registros manualmente.
+La demostración permite comprobar el funcionamiento de las estructuras de datos dentro de un escenario veterinario.
 
-Fue un ejercicio para entender cómo se pueden aplicar las estructuras de datos en una situación real, como la recepción de una veterinaria.
+Las pruebas finales registran 19 resultados satisfactorios, sin fallas, para las estructuras verificadas.
+
+## 8. Conclusión
+
+Patitas Motor integra estructuras de datos, algoritmos y recursividad para resolver necesidades de organización y administración en una recepción veterinaria.
+
+El proyecto permite aplicar conceptos de programación en un escenario práctico, facilitando la gestión de turnos, historiales clínicos, servicios y corrección de registros.
+
+
+
+
+## 9. Tabla de estructuras y complejidades
+
+| Estructura | Operación | Complejidad |
+|---|---|---|
+| Nodo | Crear un nodo | O(1) |
+| Nodo | Conectar con otro nodo | O(1) |
+| Cola | Encolar | O(1) |
+| Cola | Desencolar | O(1) |
+| Cola | Consultar el frente | O(1) |
+| Cola | Consultar si está vacía | O(1) |
+| Cola | Consultar tamaño | O(1) |
+| Pila | Apilar | O(1) |
+| Pila | Desapilar | O(1) |
+| Pila | Consultar el tope | O(1) |
+| Pila | Consultar si está vacía | O(1) |
+| Pila | Consultar tamaño | O(1) |
+| Lista enlazada | Agregar al inicio | O(1) |
+| Lista enlazada | Agregar al final | O(1) |
+| Lista enlazada | Recorrer | O(n) |
+| Lista enlazada | Convertir a arreglo | O(n) |
+| Lista enlazada | Buscar | O(n) |
+| Lista enlazada | Insertar después de un elemento | O(n) |
+| Lista enlazada | Eliminar por condición | O(n) |
+| Lista enlazada | Contar recursivamente | O(n) |
+| Lista enlazada | Sumar costos recursivamente | O(n) |
+| Lista enlazada | Buscar recursivamente | O(n) |
+| Lista enlazada | Imprimir al revés | O(n) |
+
+**Nota:** O(1) representa tiempo constante y O(n) tiempo lineal, donde n es la cantidad de elementos.
+
+Las operaciones de búsqueda, inserción y eliminación de la lista enlazada pueden necesitar recorrer sus nodos hasta encontrar el elemento correspondiente.

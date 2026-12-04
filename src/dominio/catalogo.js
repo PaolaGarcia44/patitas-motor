@@ -1,3 +1,4 @@
+
 const catalogo = {
     nombre: "Patitas",
     servicios: [],
@@ -96,6 +97,7 @@ function listarCatalogo(categoria, nivel) {
         listarCatalogo(categoria.subcategorias[i], nivel + 1);
     }
 }
+
 // Calcular la profundidad del catálogo
 function profundidad(categoria) {
     // Caso base
@@ -238,85 +240,86 @@ function serviciosEnRango(categoria, min, max) {
 
     return encontrados;
 }
-// Probar la función
-console.log("Total de servicios:", contarServicios(catalogo));
 
-console.log("\nCATÁLOGO COMPLETO:");
-listarCatalogo(catalogo, 0);
+// PRUEBAS DEL CATÁLOGO
+// Se ejecutan solamente cuando abrimos este archivo directamente
+if (require.main === module) {
 
-console.log("\nPROFUNDIDAD DEL CATÁLOGO:");
-console.log(profundidad(catalogo));
+    console.log("Total de servicios:", contarServicios(catalogo));
 
-console.log("\nBUSCAR SERVICIO:");
+    console.log("\nCATÁLOGO COMPLETO:");
+    listarCatalogo(catalogo, 0);
 
-console.log(buscarServicio(catalogo, "Gata"));
+    console.log("\nPROFUNDIDAD DEL CATÁLOGO:");
+    console.log(profundidad(catalogo));
 
-console.log(buscarServicio(catalogo, "Baño"));
+    console.log("\nBUSCAR SERVICIO:");
+    console.log(buscarServicio(catalogo, "Gata"));
+    console.log(buscarServicio(catalogo, "Baño"));
 
-console.log("\nRUTAS DE SERVICIOS:");
+    console.log("\nRUTAS DE SERVICIOS:");
+    console.log(rutaDeServicio(catalogo, "Gata"));
+    console.log(rutaDeServicio(catalogo, "Dermatología"));
+    console.log(rutaDeServicio(catalogo, "Baño"));
 
-console.log(rutaDeServicio(catalogo, "Gata"));
+    console.log("\nPRECIO DE PAQUETES:");
+    console.log(
+        "Paquete de Cirugías:",
+        precioPaquete(catalogo.subcategorias[1])
+    );
 
-console.log(rutaDeServicio(catalogo, "Dermatología"));
+    console.log(
+        "Paquete completo:",
+        precioPaquete(catalogo)
+    );
 
-console.log(rutaDeServicio(catalogo, "Baño"));
+    console.log("\nSERVICIOS ENTRE 80.000 Y 120.000:");
+    console.table(serviciosEnRango(catalogo, 80000, 120000));
 
-console.log("\nPRECIO DE PAQUETES:");
+    // PRUEBAS DE BÚSQUEDA
+    console.log("\n===== PRUEBAS DE BUSQUEDA =====");
 
-console.log(
-    "Paquete de Cirugías:",
-    precioPaquete(catalogo.subcategorias[1])
-);
+    console.log("\nServicio: Rabia");
+    console.log(buscarServicio(catalogo, "Rabia"));
+    console.log(rutaDeServicio(catalogo, "Rabia"));
 
-console.log(
-    "Paquete completo:",
-    precioPaquete(catalogo)
-);
+    console.log("\nServicio: Examen ocular");
+    console.log(buscarServicio(catalogo, "Examen ocular"));
+    console.log(rutaDeServicio(catalogo, "Examen ocular"));
 
-console.log("\nSERVICIOS ENTRE 80.000 Y 120.000:");
+    console.log("\nServicio: Baño");
+    console.log(buscarServicio(catalogo, "Baño"));
+    console.log(rutaDeServicio(catalogo, "Baño"));
 
-console.table(serviciosEnRango(catalogo, 80000, 120000));
+    // PRUEBAS DE SERVICIOS POR RANGO DE PRECIO
+    console.log("\n===== SERVICIOS EN RANGO =====");
 
-// PRUEBAS DE BÚSQUEDA
+    console.log("Precio de Rabia:");
+    console.table(serviciosEnRango(catalogo, 45000, 45000));
 
-console.log("\n===== PRUEBAS DE BUSQUEDA =====");
+    console.log("Precio de Examen ocular:");
+    console.table(serviciosEnRango(catalogo, 95000, 95000));
 
-// Servicio del primer nivel
-console.log("\nServicio: Rabia");
-console.log(buscarServicio(catalogo, "Rabia"));
-console.log(rutaDeServicio(catalogo, "Rabia"));
+    console.log("Rango sin resultados:");
+    console.table(serviciosEnRango(catalogo, 999999, 1000000));
 
-// Servicio del nivel más profundo
-console.log("\nServicio: Examen ocular");
-console.log(buscarServicio(catalogo, "Examen ocular"));
-console.log(rutaDeServicio(catalogo, "Examen ocular"));
+    // PRUEBAS GENERALES DEL CATÁLOGO
+    console.log("\nTotal de servicios:", contarServicios(catalogo));
 
-// Servicio que no existe
-console.log("\nServicio: Baño");
-console.log(buscarServicio(catalogo, "Baño"));
-console.log(rutaDeServicio(catalogo, "Baño"));
+    console.log("\nProfundidad:", profundidad(catalogo));
 
+    console.log("\nPaquete de Cirugías:");
+    console.log(precioPaquete(catalogo.subcategorias[1]));
+}
 
-// PRUEBAS DE SERVICIOS POR RANGO DE PRECIO
-
-console.log("\n===== SERVICIOS EN RANGO =====");
-
-console.log("Precio de Rabia:");
-console.table(serviciosEnRango(catalogo, 45000, 45000));
-
-console.log("Precio de Examen ocular:");
-console.table(serviciosEnRango(catalogo, 95000, 95000));
-
-console.log("Rango sin resultados:");
-console.table(serviciosEnRango(catalogo, 999999, 1000000));
-
-
-// PRUEBAS GENERALES DEL CATALOGO
-
-console.log("\nTotal de servicios:", contarServicios(catalogo));
-
-console.log("\nProfundidad:", profundidad(catalogo));
-
-console.log("\nPaquete de Cirugías:");
-console.log(precioPaquete(catalogo.subcategorias[1]));
-module.exports = catalogo;
+// Exportar el catálogo y sus funciones para poder usarlos en demo.js
+module.exports = {
+    catalogo: catalogo,
+    contarServicios: contarServicios,
+    listarCatalogo: listarCatalogo,
+    profundidad: profundidad,
+    buscarServicio: buscarServicio,
+    rutaDeServicio: rutaDeServicio,
+    precioPaquete: precioPaquete,
+    serviciosEnRango: serviciosEnRango
+};

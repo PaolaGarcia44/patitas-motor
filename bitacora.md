@@ -515,3 +515,49 @@ Después de hacer las pruebas, decidí dejar estas versiones en el motor de Pati
 Me di cuenta de que no siempre la recursividad es la mejor opción. Aunque ayuda a escribir algunas funciones de manera sencilla, también puede consumir mucha memoria.
 
 Por eso prefiero dejar las operaciones principales en su versión iterativa y usar la recursividad cuando realmente sea útil.
+
+
+# Cierre de bitácora – Proyecto Patitas Motor
+
+Durante los MiniRetos desarrollé diferentes funcionalidades para simular el funcionamiento de una recepción veterinaria, aplicando estructuras de datos y algoritmos en JavaScript.
+
+### MiniReto 1. Lista enlazada
+Construí una lista enlazada con nodos que permiten almacenar y conectar registros. Implementé operaciones para agregar al inicio y al final, recorrer, buscar, insertar y eliminar elementos.
+
+**Estructura elegida:** Lista enlazada, porque permite administrar registros dinámicamente y agregar elementos sin necesidad de reorganizar un arreglo completo.
+
+### MiniReto 2. Cola de atención
+Desarrollé una cola para organizar los turnos de las mascotas mediante las operaciones encolar y desencolar.
+
+**Estructura elegida:** Cola FIFO, porque permite atender los turnos en orden de llegada y mantener una organización de la recepción.
+
+### MiniReto 3. Pila y editor
+Implementé una pila para controlar las operaciones de deshacer y rehacer. También desarrollé un editor que permite corregir registros de atención.
+
+**Estructura elegida:** Pila LIFO, porque permite recuperar primero la última acción realizada, facilitando la corrección de errores.
+
+### MiniReto 4. Historiales clínicos
+Construí la gestión de historiales clínicos para almacenar las atenciones de cada mascota, consultar registros y mostrar las atenciones desde la más reciente hasta la más antigua.
+
+**Estructura elegida:** Lista enlazada, porque permite agregar y consultar registros de manera dinámica para cada mascota.
+
+### MiniReto 5. Simulación de recepción
+Desarrollé una simulación de la mañana veterinaria, registrando las llegadas, organizando las atenciones y calculando los tiempos de espera. También probé la corrección de un registro equivocado utilizando las operaciones de deshacer y rehacer.
+
+**Estructuras elegidas:** Cola para administrar los turnos, listas enlazadas para los historiales y pila para controlar los cambios.
+
+### MiniReto 6. Catálogo de servicios y recursividad
+Construí un catálogo jerárquico con categorías, subcategorías y servicios. Implementé funciones para contar, buscar, listar, calcular la profundidad, sumar precios y aplicar descuentos.
+
+**Estructura elegida:** Objeto jerárquico con arreglos anidados, porque permite representar las categorías y sus relaciones. Utilicé recursividad para recorrer los diferentes niveles.
+
+### MiniReto 7. Pruebas y documentación
+Finalmente, construí pruebas para verificar el funcionamiento de Nodo, Cola, Pila y Lista enlazada, incluyendo casos normales y casos borde. También documenté el proyecto en el README, explicando sus funcionalidades, estructuras y complejidades.
+
+**Estrategia elegida:** Pruebas con `assert` para comprobar los resultados esperados y detectar posibles errores.
+
+### Reflexión final
+
+Este proyecto me permitió comprender que elegir una estructura de datos depende del problema que se necesita resolver. Aprendí a utilizar listas para almacenar información, colas para organizar turnos, pilas para controlar acciones y recursividad para recorrer estructuras jerárquicas.
+
+También fortalecí mi capacidad para dividir un problema en partes pequeñas, probar cada funcionalidad y corregir errores sin afectar el funcionamiento general del sistema.
